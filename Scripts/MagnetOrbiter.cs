@@ -137,6 +137,12 @@ public class MagnetOrbiter : MonoBehaviour
             MagnetUtility.SetUseGravity(_rb, ref _customGravity, false);
         }
 
+        // Keep coin alive on magnet even if another mod (e.g. CoinJumper OnBounce) re-schedules GetDeleted
+        if (kind == OrbiterKind.Coin && _coin != null && _coin.IsInvoking(nameof(Coin.GetDeleted)))
+        {
+            _coin.CancelInvoke(nameof(Coin.GetDeleted));
+        }
+
         SteerOrbit(magnetPos);
     }
 
